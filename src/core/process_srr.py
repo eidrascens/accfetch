@@ -25,8 +25,9 @@ def process_single_srr(
     # lock: Optional[threading.Lock] = None,
 ) -> bool:
     """
-    Full pipeline for one SRR: (optional) prefetch -> (optional) fasterq-dump ->
-    (optional) compress -> cleanup. Uses state file to skip completed steps.
+    Full pipeline for one SRR: (optional) prefetch -> (optional)
+    fasterq-dump -> (optional) compress -> cleanup. Uses state
+    file to skip completed steps.
     """
     run_cmd: RunCMD = RunCMD(log_, OUT_DIR, conda_env, CMD_LOG)
 
