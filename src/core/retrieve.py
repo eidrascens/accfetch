@@ -65,25 +65,27 @@ class Retrieve:
                 self.log_.info("All SRRs already have FASTQ output. Nothing to do.")
                 return
 
-        # Decide execution mode
-        if scheduler:
-            if scheduler != "slurm":
-                self.log_.err("Only SLURM scheduler is currently supported for array job submission.")
-                raise SystemExit
-            if array_size < 1:
-                self.log_.err("--array-size must be >= 1.")
-                raise SystemExit
-            script_path = create_manifest_and_script(args, srr_list, array_size)
-            submit_array_job(script_path)
-        else:
-            state = load_state(state_file)
-            try:
-                success, fail = process_srr_list(srr_list, args, state, state_file)
-                self.log_.info(f"Finished processing. Success={success}, Failed={fail}")
-                if fail > 0:
-                    raise SystemExit
-            except KeyboardInterrupt:
-                log_.warn("Interrupted by user. State saved for resume.")
-                save_state(STATE_FILE, state)
-                raise SystemExit
+
+
+        # # Decide execution mode
+        # if scheduler:
+        #     if scheduler != "slurm":
+        #         self.log_.err("Only SLURM scheduler is currently supported for array job submission.")
+        #         raise SystemExit
+        #     if array_size < 1:
+        #         self.log_.err("--array-size must be >= 1.")
+        #         raise SystemExit
+        #     script_path = create_manifest_and_script(args, srr_list, array_size)
+        #     submit_array_job(script_path)
+        # else:
+        #     state = load_state(state_file)
+        #     try:
+        #         success, fail = process_srr_list(srr_list, args, state, state_file)
+        #         self.log_.info(f"Finished processing. Success={success}, Failed={fail}")
+        #         if fail > 0:
+        #             raise SystemExit
+        #     except KeyboardInterrupt:
+        #         log_.warn("Interrupted by user. State saved for resume.")
+        #         save_state(STATE_FILE, state)
+        #         raise SystemExit
 
