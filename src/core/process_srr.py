@@ -28,9 +28,7 @@ def process_single_srr(
     fasterq-dump -> (optional) compress -> cleanup. Uses state
     file to skip completed steps.
     """
-    run_cmd: RunCMD = RunCMD(log_, OUT_DIR, conda_env, CMD_LOG)
 
-    SRA_FILE: Path = OUT_DIR / f"{srr}.sra"
     SRA_DIR: Path = OUT_DIR / srr
     FASTQ_BASE: Path = OUT_DIR / srr
 
@@ -40,6 +38,10 @@ def process_single_srr(
             exists(f"{FASTQ_BASE}.fastq.gz") or
             exists(f"{FASTQ_BASE}_1.fastq.gz")
         ):
+
+    SRA_FILE: Path = SRA_DIR / f"{srr}.sra"
+    FASTQ_FILE: Path = OUT_DIR / srr / f"{srr}.sra"
+    run_cmd: RunCMD = RunCMD(log_, OUT_DIR, conda_env, state, CMD_LOG)
         log_.info(
             "%s: Skipping, FASTQ output already exists." % ( srr )
         )
